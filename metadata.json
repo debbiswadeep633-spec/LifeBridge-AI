@@ -1,0 +1,6 @@
+{
+  "name": "LIFEBridge AI – From Crisis to Action",
+  "description": "Multimodal Gemini crisis triage workspace that turns unstructured text, photos, and Hindi/English voice notes into evidence-attributed briefings, verified India helplines, action checklists, and shareable dispatch reports.",
+  "requestFramePermissions": ["microphone", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
