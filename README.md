@@ -75,3 +75,20 @@ npm run dev
 npm run build
 NODE_ENV=production npm start
 ```
+
+---
+
+## Testing
+
+LIFEBridge AI includes a fast, offline-safe automated test suite powered by **Vitest** and **Supertest** (all external Gemini API calls are mocked so no API key is required to run tests):
+
+```bash
+npm test
+```
+
+**Test coverage includes:**
+- **Verified India Helpline Matching & Safety Guardrails** (`tests/helplines.test.ts`): Guarantees `112` is always included, validates category and Hindi/English vulnerable-group matching (`1078`, `1070`, `1077`, `108`, `1098`, `1033`, `14567`, `181`, `139`, `1906`), verifies Tier-1 fallback contacts, and confirms AI-fabricated phone numbers cannot bypass the curated official directory.
+- **Evidence Attribution, Bilingual Copy & Live Update Merging** (`tests/triage-evidence.test.ts`): Validates `observedFacts`, `inferredRisks`, and `unverifiedClaims` provenance tags (`Photo`, `Voice`, `Text`), full English/Hindi copy parity, live-update timeline delta merging with checklist preservation, and corrupted `localStorage` fallback handling.
+- **Dispatch Reports & Low-Signal SMS** (`tests/dispatch.test.ts`): Verifies English, Hindi, and Bilingual (`EN + HI`) dispatch output, 1-tap `sms:` URI encoding, and Google Maps GPS pin formatting.
+- **Server API Validation & Mocked Gemini Routes** (`tests/server-api.test.ts`): Tests `/api/triage`, `/api/transcribe`, `/api/resources`, and `/api/tts` for clean `400`/`503` input & missing-key handling, verbatim-phone grounding rules, and sanitized `403`/`429` errors with zero stack-trace or API-key leakage.
+
